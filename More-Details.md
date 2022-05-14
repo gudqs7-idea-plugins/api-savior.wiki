@@ -336,7 +336,7 @@ public class UserController {
 > 其实都支持，怎么用就看大家了，我个人偏爱 # 开头！！！
 
 
-> 本来打算分享部分核心代码的，太晚了，算了，开源吧，但不保证开源的是最新版！！
+> 本来打算分享部分核心代码的，太晚了，算了，开源吧！
 >  
-> 项目地址：[Github：open-doc-generator-idea-plugin](https://github.com/docer-savior/open-doc-generator-idea-plugin)
+> 项目地址：[Github：docer-savior-idea-plugin](https://github.com/docer-savior/docer-savior-idea-plugin)
 
