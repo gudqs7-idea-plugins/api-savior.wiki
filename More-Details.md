@@ -168,29 +168,29 @@ The result of the generated document is as follows:
 
 ### Export to Postman
 
-Right-click directly on the project (or a directory/a class/multiple selections are also available), and then click the `Export Api Interface to Postman` button, as shown below
-![img.png](https://github.com/docer-savior/docer-savior-idea-plugin/raw/master/parts/imgs/gen-doc-batch.png)
-The generated result file has `xxx.postman_collection.json` in the postman directory under the document and directory (usually project path/api-doc), and then select this file in the Postman import interface.
+Right-click directly on the project (or a directory/a class/multiple selections are also available), and then click the `Export Api Interface to Postman` button, as shown below  
+![img.png](https://github.com/docer-savior/docer-savior-idea-plugin/raw/master/parts/imgs/gen-doc-batch.png)  
+The generated result file has `xxx.postman_collection.json` in the postman directory under the document and directory (usually project path/api-doc), and then select this file in the Postman import interface.  
 
 > There are two modes for exporting to Postman
-- Offline mode, generate files to the postman directory.
+- Offline mode, generate files to the postman directory.  
 - Online mode, specify Postman's Api Key through the configuration file, which can be generated directly into your workspace through the api (but you cannot control which workspace is generated, and the Api provided by Postman is not perfect.)
 
-> In addition, when only one class is selected and right-clicked, a new Collection will be generated based on this class as the identifier (by default, the project name or specified in the configuration file);  
+> In addition, when only one class is selected and right-clicked, a new Collection will be generated based on this class as the identifier (by default, the project name or specified in the configuration file);    
 > The advantage of this is that the original Collection will not be overwritten by debugging a class.
 
 ### Use Search Everywhere to search by url and quickly jump to the interface definition
 
-Double-click `Shift` to enter `Search Everywhere` and switch to Api, or use the shortcut keys `Ctrl + \ ` or `Ctrl + Alt + N` to enter the interface as shown below.  
-At this point you can search and jump to the interface by url or interface description.
+Double-click `Shift` to enter `Search Everywhere` and switch to Api, or use the shortcut keys `Ctrl + \ ` or `Ctrl + Alt + N` to enter the interface as shown below.    
+At this point you can search and jump to the interface by url or interface description.  
 
 ![img.png](https://github.com/docer-savior/docer-savior-idea-plugin/raw/master/parts/imgs/search-everywhere-api.png)
 
-### 使用智能上下文或后缀快速生成实体类的所有 set 方法 / get 方法
+### Quickly generate all set/get methods of entity class using smart context or suffix
 
-> 以下展示后缀的使用方法，但使用智能上下文得到的效果是类似的，只是个人认为后缀效率更高一丢丢！  
+> The following shows how to use the suffix, but the effect obtained by using the smart context is similar, but I personally think that the suffix is more efficient!
 
-下面演示所使用的基础类  
+The following demo uses the base class  
 ```java
 
 import lombok.AllArgsConstructor;
@@ -222,14 +222,14 @@ class Foo {
 }
 ```
 
-#### 生成 set
+#### generate set
 ```java
 public void usage01() {
-    // 用法1, 生成所有 set 方法, 带默认值, 通过 postfix
+    // Usage 1, generate all set methods, with default values, via postfix
     Foo foo = new Foo();
-    // 取消下面的注释, 光标位于 allset 后面, 按下 Tab 键
+    // Uncomment below, cursor after allset, press Tab
 //        foo.allset
-    // 即可得到下面结果, 且 foo.allset 会自动消失
+    // You can get the following result, and foo.allset will disappear automatically
     foo.setTestInt(0);
     foo.setTestLong(0L);
     foo.setTestFloat(0f);
@@ -238,14 +238,14 @@ public void usage01() {
 }
 ```
 
-#### 生成 get
+#### generate get
 ```java
 public void usage03() {
-    // 用法3, 生成所有 get 方法, 通过 postfix
+    // Usage 3, generate all get methods, via postfix
     Foo foo = new Foo();
-    // 取消下面的注释, 光标位于 allget 后面, 按下 Tab 键
+    // Uncomment below, cursor after allget, press Tab
 //        foo.allget
-    // 即可得到下面结果, 且 foo.allget 会自动消失
+    // You can get the following result, and foo.allget will disappear automatically
     Integer testInt = foo.getTestInt();
     Long testLong = foo.getTestLong();
     Float testFloat = foo.getTestFloat();
@@ -255,14 +255,14 @@ public void usage03() {
 ```
 
 
-### Lombok 的 @Builder 快速生成所有赋值方法的调用链
+### Lombok's @Builder quickly generates call chains for all assignment methods
 
 ```java
 public void usage04() {
-    // 用法4, 生成所有 set 方法, 通过 builder, 通过 postfix
-    // 取消下面的注释, 光标位于 allbuilder 后面, 按下 Tab 键
+    // Usage 4, generate all set methods, via builder, via postfix
+    // Uncomment below, cursor after allbuilder, press Tab
 //        Foo.builder().allbuilder
-    // 即可得到下面结果
+    // The following result can be obtained
     Foo foo = Foo.builder()
             .testInt(0)
             .testLong(0L)
@@ -273,16 +273,16 @@ public void usage04() {
 }
 ```
 
-### 根据一段含有源对象（a）/目标对象（b）的 b.setXxx(a.getXxx()) 方法代码生成所有 set 方法以快速实现对象转换
+### Generate all set methods according to a piece of b.setXxx(a.getXxx()) method code with source object (a) target object (b) to quickly realize object conversion
 
 ```java
 public void usage05() {
-    // 用法5, 将 src 的数据赋值给 dest, 常用于两个不同类直接进行 convert(需字段名称相同), 通过 postfix
+    // Usage 5, assign the data of src to dest, which is often used to convert two different classes directly (the field names need to be the same), through postfix
     Foo src = new Foo();
     Foo dest = new Foo();
-    // 取消下面的注释, 光标位于 convert 后面, 按下 Tab 键
+    // Uncomment below, cursor after convert, press Tab
 //        dest.setTestInt(src.getTestInt());.convert
-    // 即可得到下面结果
+    // The following result can be obtained
     dest.setTestInt(src.getTestInt());
     dest.setTestLong(src.getTestLong());
     dest.setTestFloat(src.getTestFloat());
@@ -291,12 +291,12 @@ public void usage05() {
 }
 ```
 
-### 根据一个入参为源对象（a），返回值为目标对象（b）的方法声明，生成对象转换方法
+### According to a method declaration whose input parameter is the source object (a) and the return value is the target object (b), an object conversion method is generated
 
 ```java
 public Foo usage09(Foo src) {
-    // 用法9 通过在方法名称上触发 Show Context Actions, 快捷键(如 Alt + Enter 或右键菜单选择)
-    //  可看到 Generate Convert，选中后生成下面注释里的内容（不包含 return null;)
+    // Usage 9 By triggering Show Context Actions on the method name, a shortcut key (like Alt + Enter or right-click menu selection)
+    //  You can see Generate Convert, select it to generate the content in the comments below (excluding return null;)
 //        Foo foo = new Foo();
 //        foo.setTestInt(src.getTestInt());
 //        foo.setTestLong(src.getTestLong());
@@ -308,5 +308,5 @@ public Foo usage09(Foo src) {
 }
 ```
 
-> 上面这些代码在[示例代码块](https://github.com/docer-savior/docer-savior-plugin-usage-examples)的 `cn.gudqs.example.genset.GenerateSetterAndGetterUsage` 下。  
-> 欢迎 Clone 体验。
+> The above code is under `cn.gudqs.example.genset.GenerateSetterAndGetterUsage` of [example code block](https://github.com/docer-savior/docer-savior-plugin-usage-examples).  
+> Welcome to the Clone experience.
