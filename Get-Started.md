@@ -1,3 +1,5 @@
+[latest-release]: https://github.com/docer-savior/docer-savior-idea-plugin/releases/latest
+
 # How do I get started?
 
 ## 1. Install the plugin
