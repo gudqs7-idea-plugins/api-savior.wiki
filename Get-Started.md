@@ -6,7 +6,7 @@ Download the zip package from the latest [Release][latest-release] page, then op
 ![zip](https://github.com/docer-savior/docer-savior-idea-plugin/raw/master/parts/imgs/install-plugin-from-disk.png)
 
 ### Marketplace Installation
-Open IDEA, go to Settings --> Plugins, select Marketplace, enter docer savior and click Install  
+Open IDEA, go to Settings --> Plugins, select Marketplace, enter api savior and click Install  
 ![Marketplace](https://github.com/docer-savior/docer-savior-idea-plugin/raw/master/parts/imgs/install-from-marketplace.png)
 
 ## 2. Open a Spring MVC or Dubbo project
