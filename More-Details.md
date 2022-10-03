@@ -169,7 +169,7 @@ The result of the generated document is as follows:
 ### Export to Postman
 
 Right-click directly on the project (or a directory/a class/multiple selections are also available), and then click the `Export Api Interface to Postman` button, as shown below  
-![img.png](https://github.com/docer-savior/docer-savior-idea-plugin/raw/master/parts/imgs/gen-doc-batch.png)  
+![img.png](https://github.com/gudqs7-idea-plugins/api-savior/raw/master/parts/imgs/gen-doc-batch.png)  
 The generated result file has `xxx.postman_collection.json` in the postman directory under the document and directory (usually project path/api-doc), and then select this file in the Postman import interface.  
 
 > There are two modes for exporting to Postman
@@ -184,7 +184,7 @@ The generated result file has `xxx.postman_collection.json` in the postman direc
 Double-click `Shift` to enter `Search Everywhere` and switch to Api, or use the shortcut keys `Ctrl + \ ` or `Ctrl + Alt + N` to enter the interface as shown below.    
 At this point you can search and jump to the interface by url or interface description.  
 
-![img.png](https://github.com/docer-savior/docer-savior-idea-plugin/raw/master/parts/imgs/search-everywhere-api.png)
+![img.png](https://github.com/gudqs7-idea-plugins/api-savior/raw/master/parts/imgs/search-everywhere-api.png)
 
 ### Quickly generate all set/get methods of entity class using smart context or suffix
 
@@ -308,5 +308,5 @@ public Foo usage09(Foo src) {
 }
 ```
 
-> The above code is under `cn.gudqs.example.genset.GenerateSetterAndGetterUsage` of [example code block](https://github.com/docer-savior/docer-savior-plugin-usage-examples).  
+> The above code is under `cn.gudqs.example.genset.GenerateSetterAndGetterUsage` of [example code block](https://github.com/gudqs7-idea-plugins/api-savior-examples).  
 > Welcome to the Clone experience.
